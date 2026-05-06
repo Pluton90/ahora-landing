@@ -5,32 +5,69 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap" rel="stylesheet">
-    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
-    <style>
-        
-* {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="favicon.png" type="image/png">
+    
+   
+   <style>
+      
+
+
+/* Modern CSS Custom Properties */
+:root {
+  --primary-color: #E30613;
+  --secondary-color: #F4840B;
+  --accent-color: #699BC9;
+  --dark-color: #121138;
+  --light-color: #ffffff;
+  --text-color: #2c3e50;
+  --border-radius: 12px;
+  --border-radius-large: 20px;
+  --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 8px 25px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 15px 40px rgba(0, 0, 0, 0.2);
+  --transition-smooth: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
-     
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
           margin: 0;
-          height: 100vh;
-          background-color: #f2f2f2;   
-          overflow-x: hidden;  
+          padding: 0;
+          min-height: 100vh;
+          background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+          overflow-x: hidden;
+          box-sizing: border-box;
+          font-family: 'Poppins', sans-serif;
+          padding-top: 80px;
+          scroll-behavior: smooth;
+          --webkit-font-smoothing: antialiased;
+          --moz-osx-font-smoothing: grayscale;
 }
      
 .header {
-          display: flex;
-          align-items: center;
-          padding: 0 20px;    
-          width: 100%;   
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-sm);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .logo {
-          width: 200px;
+           width: 100%;
           height: auto;
 }
 
@@ -47,16 +84,18 @@ body {
             list-style: none;
             padding: 0;
             margin: 0;
+            
 }
 
 .menu a {
-            color: #5551ff;
+            color: #381116;
             text-decoration: none;
 }
 
 .menu .icon {
             position: relative;
-            background-color: white;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
             border-radius: 50px;
             padding: 15px;
             margin: 10px;
@@ -67,137 +106,196 @@ body {
             justify-content: center;
             align-items: center;
             flex-direction: column;
-            box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
-            transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
             cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            will-change: transform, background;
 }
 
 .menu .tooltip {
-            position: absolute;
-            top: 0;
-            font-family: 'Noto Sans';
-            font-size: 14px;
-            background-color: #5551ff;
-            padding: 5px 8px;
-            border-radius: 5px;
-            box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 15px;
+  background: rgba(18, 17, 56, 0.95);
+  backdrop-filter: blur(10px);
+  color: white;
+  font-size: 14px;
+  font-family: 'Roboto', sans-serif;
+  padding: 8px 16px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 999;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
 
 .menu .icon:hover .tooltip {
-            top: -45px;
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
+  opacity: 1;
 }
+
 
 .menu .icon:hover span,
 .menu .icon:hover .tooltip {
             text-shadow: 0px -1px 0px rgba(0, 0, 0, 0.1);
 }
 
-.icon:hover,
-.icon:hover .tooltip,
-.icon:hover .tooltip::before {
-            color: white;
-}
+.menu .icon:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
 
 @media screen and (max-width: 768px) {
-.menu-container { 
-            align-items: center;
-            display: flex;
-            justify-content: flex-end;
+    .menu-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .menu .tooltip {
+        display: none;
+    }
+
+    .menu .icon {
+        border-radius: 20px;
+        padding: 8px;
+        margin: 4px;
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+        flex-shrink: 0;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+    }
+
+    .menu .icon:hover {
+        transform: translateY(-2px) scale(1.05);
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    .logo {
+        width: 70px;
+        height: auto;
+        margin: 0 auto;
+    }
+
+    .header {
+        height: 70px;
+        padding: 0 15px;
+    }
+
+    body {
+        padding-top: 70px;
+    }
 }
-.menu .tooltip {
-           display: none;
-}
-.menu .icon {              
-            border-radius: 20px;
-            padding: 10px;
-            margin: 5px;
-            width: 40px;
-            height: 40px;
-            font-size: 14px;    
+
+
+ 
+
+.input-container {
+  margin-bottom: 20px;
+  position: relative;
 }
 
-.logo {        
-            width: 80px;
-            height: auto;
-            justify-content: center;
+.input-container input,
+.input-container textarea {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-bottom: 2px solid #ccc;
+  background: transparent;
+  color: white;
 }
+
+.input-container span {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+  color: #aaa;
 }
 
-/* Title Styling */
-        .title { 
-            text-align: center;
-            color: #282828;
-            margin-top: 20px;
-            font-size: 70px;
-         
-            font-family: 'Noto Sans';
-        }
+.input-container input:focus + span,
+.input-container textarea:focus + span,
+.input-container input:not(:placeholder-shown) + span,
+.input-container textarea:not(:placeholder-shown) + span {
+  top: -20px;
+  font-size: 12px;
+  color: #6c63ff;
+}
 
-        .resaltar {
-            color: #6467E3;
-        }
-
-        h3 {
-          color: #6467E3;
-          font-size: 50px;
-    
-        }
-
-
-.container {
-            display: flex;
-            height: calc(80vh - 100px); /* Ajusta la altura según sea necesario */
-            padding-top: 50px;
-            padding-bottom: 50px;
-            justify-content: space-between;
-            align-items: stretch; /* Cambiado a 'stretch' para asegurar que las columnas llenen la altura del contenedor */
-
-
-        }
 
 .column {
-            width: 50%;
+            
             padding: 0px;
         }
-.left-column img {
-            width: 100%;
-            height: 100%; /* Asegura que la imagen llene el alto del contenedor */
-            object-fit: cover; /* Ajusta la imagen para cubrir el contenedor sin deformarse */
-        }
 
-.right-column {
-            display: flex; /* Cambiado para usar flexbox */
-            justify-content: center; /* Centra horizontalmente */
-            align-items: center; /* Centra verticalmente */
-        }
 
+
+ 
 .contact-form-section {
-            background-color: #6467E3;
-            padding: 20px 30px;
-            width: 100%;
-            height: 100%;
-            display: flex; /* Cambiado para usar flexbox */
-            flex-direction: column; /* Organiza el contenido en columna */
-            justify-content: center; /* Centra verticalmente */
-            align-items: center; /* Centra horizontalmente */
+  background-color: #121138;
+  padding: 99px 121px 80px 121px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 49px;
 }
 
 
 
 .contact-form-section form {
-          width: 100%; /* Asegura que el formulario ocupe el 80% del contenedor */
-          max-width: 800px;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-        }
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#submitBtn {
+  display: block;
+  margin: 40px auto 0 auto;
+  background-color: #699BC9;
+  color: #ffffff;
+  font-weight: bold;
+  border: none;
+  border-radius: 50px;
+  font-size: 18px;
+  cursor: pointer;
+  width: 100%;
+  max-width: 426px;
+  height: 48px;
+  padding: 14px 28px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#submitBtn:hover {
+  background-color: #eee;
+  color: #699BC9;
+}
+
+/* 🔽 Responsive para pantallas chicas */
+@media (max-width: 480px) {
+  #submitBtn {
+    font-size: 16px;
+    padding: 12px 20px;
+    height: auto;
+  }
+}
+
 
 
 .contact-info-icon {
@@ -231,7 +329,7 @@ body {
   resize: none;
   background-color: transparent; 
   color: white;
-  font-family: 'Noto Sans', sans-serif;
+  font-family: 'Roboto', sans-serif;
 
 }
 
@@ -243,7 +341,7 @@ position: absolute;
   transform: translateY(-50%);
   padding: 5px 0;
   font-size: 15px;
-  font-family: 'Noto Sans', sans-serif;
+  font-family: 'Roboto', sans-serif;
   pointer-events: none;
   transition: 0.3s;
   color: white;
@@ -261,18 +359,7 @@ position: absolute;
 
 
 
-.input-container input[type="submit"] {
-  width: 100%;
-  background: #14152D;
-  color:white;
-  border: none;
-  cursor: pointer;
-  padding: 10px;
-  font-size: 18px;
-  font-family: 'Noto Sans', sans-serif;
-  transition: 0.5s;
-  border-radius: 50px;
-}
+
 
 .input-container input[type="submit"]:hover {
   background: #FFF;
@@ -341,30 +428,7 @@ position: absolute;
 
 
 
-.section-container {
-            height: auto;
-            align-items: center;
 
-}
-
-.subtitle { 
-text-align: center;
-color: #282828;
-margin-top: 2px;
-font-size: 35px;
-font-family: 'Noto Sans';
-
-}
-
-.subtitle .resaltar {
-
-font-size: 60px;
-color: #282828;
-}
-
-.black-and-white {
-filter: invert(1) grayscale(1) contrast(1.5);
-}
 
 .row {
 display: flex; /* Usa flexbox para alinear las imágenes en fila */
@@ -395,44 +459,198 @@ margin-top: 50px;
 }
 
 .scroll-to-top-button {
-            display: flex;
-            justify-content: center;
-            background-color:#6467E3;
-            color: white;
-            padding: 15px;
-            border-radius: 70px;
-            text-decoration: none;
-            font-size: 27px;
-            font-family: 'Noto Sans', sans-serif;
-            transition: background-color 0.3s ease;
-            width: 100%; /* Asegura que el botón ocupe el 100% del ancho disponible */
-            max-width: 20%;
-            margin: 25px auto;
-          
-        }
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Centra verticalmente el ícono con el texto */
+  background-color: #699BC9;
+  color: white;
+  padding: 15px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 27px;
+  font-family: 'Roboto', sans-serif;
+  transition: background-color 0.3s ease;
+  width: 100%;
+  max-width: 30%;
+  margin: 15px auto;
+  gap: 20px; /* 👈 Espacio entre texto e ícono */
+}
 
-        .scroll-to-top-button:hover {
-          background-color: #14152D;
-          box-shadow: 5px 5px 10px #888888;
-        
-        }
+.scroll-to-top-button:hover {
+  background-color: #14152D;
+  box-shadow: 5px 5px 10px #888888;
+}
+
+.scroll-to-top-button i {
+  font-size: 25px; /* Tamaño de la flecha */
+}
+
+/* ✅ Estilos responsive para móviles */
+@media (max-width: 768px) {
+  .scroll-to-top-button {
+    font-size: 18px;
+    padding: 12px;
+    gap: 10px;
+    max-width: 80%; /* Ocupa más ancho en móvil */
+  }
+
+  .scroll-to-top-button i {
+    font-size: 20px;
+  }
+}
+
+ .container_final {
+
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  flex-wrap: wrap; /* Permite que las columnas se acomoden si no entran */
+}
+
+.left-column {
+  flex: 1;
+}
+
+.left-column img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+   object-fit: cover;
+  display: block;
+}
+
+.right-column_final {
+  flex: 1;
+  background-color: #000000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  width: 100%;       /* Asegura que use todo el ancho disponible */
+}
+
+.contact-form-section1 {
+  width: 80%;
+  max-width: 500px; /* Suficiente para que se vea grande en notebook */
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+form#contactForm {
+  width: 100%;
+}
+
+.input-container {
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+.input-container input,
+.input-container textarea {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid white;
+  color: white;
+  outline: none;
+}
+
+.input-container span {
+  color: white;
+  font-size: 14px;
+  margin-bottom: 5px;
+  display: inline-block;
+}
+
+/* ✅ Botón de envío */
+#submitBtn {
+  display: block;
+  margin: 30px auto 0 auto;
+  background-color: #699BC9;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 65px;
+  font-size: 18px;
+  cursor: pointer;
+  width: 100%;
+  max-width: 400px;
+  height: 48px;
+  transition: background-color 0.3s ease;
+}
+
+#submitBtn:hover {
+  background-color: #eee;
+  color: #699BC9;
+}
+
+/* ✅ Responsive para móviles */
+@media (max-width: 768px) {
+  .container_final {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .left-column {
+    width: 100%;
+    height: 200px;
+  }
+
+  .right-column_final {
+    padding: 20px;
+  }
+
+  .contact-form-section1 {
+    padding: 10px;
+    max-width: 100%;
+  }
+
+  .input-container input,
+  .input-container textarea {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .input-container span {
+    font-size: 12px;
+  }
+
+  #submitBtn {
+    width: 90%;
+    font-size: 16px;
+  }
+}
+
+
+
+
+
+
 
 /* Responsive Styling: HEADER + MENU + LOGO + TITULO + FOTO INTRO + FORMULARIO */
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 768px) 
 
 .menu {
                 flex-direction: row-reverse;
                 width: 30%;
                 padding: 20px;
 } 
-.logo-container {
-              justify-content: center;
-              display: flex;
-              order: 2; 
+.logo-container{
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px;
 }
+
           
 .logo { 
-              width: 100px; /* Ancho del logo */
+              width: 150px; /* Ancho del logo */
               height: auto; /* Mantiene la proporción */
 }
   
@@ -454,778 +672,1322 @@ margin-top: 50px;
 
 
 
+.desktop-image {
+  display: block;
 }
 
-/* Responsive Styling: 1ER SECCION: Clientes que confian + scroll button */
-@media screen and (max-width: 768px) {  
-.section-container {
-                    padding: 200px 100px; /* Espaciado superior e inferior */
-                    width: 100%;
-                    height:auto;
-                    padding-bottom: 20px;
-}  
+.mobile-image {
+  display: none;
+}
 
-.row { 
-                    gap: 10px; /* Espacio entre imágenes */
-                    flex-direction: column; /* Cambia la disposición a una sola columna */
-                    align-items: center; /* Alinea el contenido en el centro */
+
+.image-1 {
+  position: relative;
+  width: 100%;
+}
+
+.desktop-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.mobile-background {
+  display: none;
+}
+
+.form-principal {
+  position: absolute;
+  top: 65%;
+  left: 9.5%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  padding: 40px 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.overlay-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.container-form textarea {
+  resize: none;
+  min-height: 80px;
+}
+
+.container-form select {
+  width: 100%;
+  padding: 16px 45px 16px 16px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.9);
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%23E30613' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.container-form select:focus {
+  outline: none;
+  border-color: #E30613;
+  background: rgba(255, 255, 255, 1);
+  box-shadow: 0 0 0 4px rgba(227, 6, 19, 0.1);
+}
+
+.container-form {
+  position: relative;
+  margin-bottom: 15px;
+}
+
+
+.container-form input,
+.container-form textarea {
+  width: 100%;
+  padding: 16px 45px 16px 16px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.container-form input:focus,
+.container-form textarea:focus {
+  outline: none;
+  border-color: #E30613;
+  background: rgba(255, 255, 255, 1);
+  box-shadow: 0 0 0 4px rgba(227, 6, 19, 0.1);
+}
+
+.container-form i {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #555;
+}
+
+button[type="submit"] {
+  background: linear-gradient(135deg, #E30613 0%, #F4840B 100%);
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 16px 32px;
+  border: none;
+  border-radius: 50px;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 8px 25px rgba(227, 6, 19, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(227, 6, 19, 0.4);
+  background: linear-gradient(135deg, #c50512 0%, #e67407 100%);
+}
+
+button[type="submit"]:active {
+  transform: translateY(0);
+  box-shadow: 0 5px 15px rgba(227, 6, 19, 0.3);
+}
+
+
+
+
+/* RESPONSIVE PARA MÓVIL */
+@media (max-width: 768px) {
+  .image-1 {
+    position: relative;
+    background-image: url('00 - Fotos principales/07 - Portada.png');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+  }
+
+  .desktop-image {
+    display: none;
+  }
+
+  .form-principal {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    background: rgba(18, 17, 56, 0.95);
+    backdrop-filter: blur(20px);
+    padding: 30px 20px;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  }
+
+  .container-form input,
+  .container-form textarea,
+  .container-form select {
+    padding: 14px 40px 14px 14px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: white;
+  }
+
+  .container-form input::placeholder,
+  .container-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .container-form input:focus,
+  .container-form textarea:focus,
+  .container-form select:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #F4840B;
+    box-shadow: 0 0 0 4px rgba(244, 132, 11, 0.2);
+  }
+
+  .container-form i {
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  button[type="submit"] {
+    padding: 14px 28px;
+    font-size: 16px;
+    margin-top: 10px;
+  }
+
+  .whatsapp-button {
+    width: 50px;
+    height: 50px;
+    bottom: 20px;
+    right: 20px;
+  }
+
+  .whatsapp-button img {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+
+/* Tablet - Rango intermedio entre mobile y desktop */
+@media screen and (min-width: 769px) and (max-width: 1200px) {
+  .desktop-image {
+    display: none;
+  }
+
+  .mobile-background {
+    display: block;
+    background-image: url('00 - Fotos principales/07-Portadamobil4.png');
+    background-size: cover;
+    background-position: center;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+  }
+
+  .form-principal {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    padding: 35px 25px;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+
+  .container-form input,
+  .container-form textarea,
+  .container-form select {
+    padding: 15px 45px 15px 15px;
+    font-size: 16px;
+  }
+
+  button[type="submit"] {
+    padding: 15px 30px;
+    font-size: 17px;
+  }
+}
+
+
+
+
+
+.grid-container {
+  display: grid;
+  grid-template-columns: 60% 40%;
+  gap: 50px;
+  max-width: 90%;
+  margin: 0 auto;
+  padding: 60px 60px;
+  align-items: start;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-left: 0px; /* Alineación más prolija */
+  margin: 0;
+}
+
+.logo-ahora {
+  width: 80% !important;
+  height: auto !important;
+  margin-bottom: 20px;
+}
+
+
+.texto-ahora p {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.1rem, 2.5vw, 1.7rem);
+  line-height: 1.8;
+  color: #2c3e50;
+  margin-bottom: 24px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  letter-spacing: 0.3px;
+}
+
+.texto-ahora p strong {
+  font-weight: 700;
+  color: #1a252f;
+  position: relative;
+  display: inline-block;
+}
+
+.texto-ahora p strong::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #E30613, #F4840B);
+  border-radius: 2px;
+  opacity: 0.7;
+}
+
+.boton-link {
+  display: inline-block;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #E30613 0%, #F4840B 100%);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 8px 25px rgba(227, 6, 19, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.boton-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(227, 6, 19, 0.4);
+  background: linear-gradient(135deg, #c50512 0%, #e67407 100%);
+}
+
+.boton-link:active {
+  transform: translateY(0);
+  box-shadow: 0 5px 15px rgba(227, 6, 19, 0.3);
+}
+
+.right-column {
+  padding-right: 100px;
+}
+
+.right-column video {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.right-column video:hover {
+  transform: scale(1.02);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+
+
+.container-video {
+  width: 100vw;            /* Ocupa todo el ancho de la pantalla */
+  height: auto;
+  overflow: hidden;
+  
+}
+
+/* RESPONSIVE: se apilan en móvil */
+@media (max-width: 768px) {
+   .grid-container {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 16px;
+    gap: 30px;
+  }
+
+  .left-column {
+    padding-left: 0;
+    text-align: left;
+    align-items: flex-start;
+height: 100%;
+  }
+
+  .texto-ahora p {
+    font-size: 14px;
+    text-align: left;
+    padding: 0 10px; /* agrega un margen interno para que no quede pegado */
+  }
+
+  .boton-link {
+    margin: 20px 10px 0;
+    align-self: flex-start;
+  }
+
+  .right-column {
+    padding-right: 0;
+    width: 100%;
+  }
+
+  .right-column video {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 0 auto;
+  }
+}
+
+
+
+.container-video video {
+  width: 100vw;            /* También ocupa todo el ancho */
+  height: auto;
+  object-fit: cover;       /* Elimina barras negras (recorta si es necesario) */
+  object-position: center;
+  display: block;
+}
+
+.logos {
+  display: flex;
+  justify-content: center; /* Centra horizontalmente */
+  align-items: center;     /* Centra verticalmente (si le das altura al contenedor) */
+  
+  width: 100%;
+  text-align: center;
+}
+
+.logos-ahora {
+  max-width: 100%;
+  display: block;
+  transition: all 0.3s ease;
+  filter: grayscale(100%);
+  opacity: 0.8;
+}
+
+.logos-ahora:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .logos {
+    flex-direction: column;
+    gap: 1rem; /* Espaciado vertical entre logos */
+    padding: 1rem;
+  }
+
+  .logos-ahora {
+    width: 80%;  /* Para que no ocupen todo el ancho */
+    margin: 0 auto;
+  }
+}
+
+.image-3 {
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  z-index: 1;
+}
+
+.imagen-equipo {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .image-3 {
+    margin-left: 0;
+    margin-right: 0;
+    left: 0;
+    right: 0;
+  }
+}
+
+
+
+.form-final {
+  max-width: 100%;
+  padding: 30px;
+ 
+  border-radius: 10px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.form-final {
+   background-color: #000; /* fondo negro */
+  max-width: 600px; /* Aumenta el ancho máximo si querés casilleros más largos */
+  width: 100%;       /* Se adapta al contenedor padre */
+  padding: 30px;
+  border-radius: 10px;
+  font-family: 'Poppins', sans-serif;
+  margin: 0 auto;     /* Centra el formulario horizontalmente */
+}
+
+.container-form-final input,
+.container-form-final select {
+  width: 100%;
+  max-width: 100%; /* Asegura que no se limiten */
+  padding: 14px 20px 14px 45px; /* Podés ajustar el padding si querés más aire */
+  font-size: 17px; /* Opcional: agranda texto si querés más presencia */
+  
+}
+
+
+.container-form-final input,
+.container-form-final select {
+  width: 100%;
+  padding: 12px 40px 12px 12px; /* Espacio a la derecha para el ícono */
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.container-form-final {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.container-form-final i {
+  position: absolute;
+  right: 12px; /* Ícono al borde derecho */
+  top: 50%; /* Alineado al medio vertical */
+  transform: translateY(-50%); /* Centrado vertical exacto */
+  color: #666;
+  pointer-events: none; /* Evita que el ícono interfiera al hacer clic */
+  font-size: 1rem;
+}
+
+.form-final button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(90deg, #E30613, #F4840B);
+  border: none;
+  border-radius: 25px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.form-final button[type="submit"]:hover {
+  opacity: 0.9;
+}
+
+
+
+@media (max-width: 768px) {
+  .desktop-image {
+    display: none;
+  }
+
+  .mobile-image {
+    display: block;
+    width: 100%;
+    height: auto;
+     background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  }
+
+  .mobile-background {
+    display: block;
+    background-image: url("00 - Fotos principales/07-Portadamobil5.png");
+    background-size: cover;
+    background-position: center;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    padding: 100px;
+  }
+
+
+
+
+
+  
+}
+
+
+
+
+
+
+
+
+/* Estilos generales */
+.logos-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 100px;
+  margin-bottom: 20px;
+}
+
+
+
+
+.image-container {
+  max-width: 140px; /* aumenta el tamaño máximo */
+  flex: 1 0 auto;
 }
 
 .image-container img {
-                    width: 100%;
-                    object-fit: contain; /* Ajusta la imagen para que se ajuste al contenedor sin deformarse */
+  width: 100%;
+  height: 120px;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  filter: grayscale(100%);
+  opacity: 0.8;
 }
 
-.subtitle { 
-                    font-size: 25px;
-                   
-                    font-family: 'Noto Sans';
-
+.image-container img:hover {
+  transform: scale(1.1) translateY(-5px);
+  filter: grayscale(0%);
+  opacity: 1;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
+
+
+/* ✅ Estilos responsive para móviles */
+@media (max-width: 768px) {
 
 .subtitle .resaltar {
-                 
-                    font-size: 25px;
-                    font-family: 'Noto Sans';
-}
-.scroll-to-top-button {        
-                    border-radius: 30px;
-                    font-size: 15px;
-                    max-width: 80%;
-                    margin: 10px auto;
-                    height: 20px;
-                    align-items: center;
-}
+
+font-size: 36px;
+color: #121138;
 }
 
+.subtitle .resaltar1 {
+                   font-size: 36px;
+                   margin-bottom: 30px;
+                  color: #121138;
+                  font-family: 'Roboto', sans-serif;
+                  font-weight: 300; /* Light */
+                  }
 
-.section-2-container {
-  padding: 30px 10px; /* Espaciado superior e inferior */
-  
-  background-color: #14152D;
-  height: auto;
+
+
+  .logos-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 40px;
+    padding: 10px 0;
+    margin-left: -10px; /* opcional para alinear al borde */
+    margin-right: -10px;
+  }
+
+  .logos-row::-webkit-scrollbar {
+    display: none; /* Oculta scrollbar en Chrome/Safari */
+  }
+
+  .logos-row > * {
+    flex: 0 0 auto;
+  }
+
+  .image-container {
+    max-width: 100px;
+  }
+
+  .image-container img {
+    height: 80px;
+  }
 }
 
-.section-2-container .subtitle { 
-  text-align: center;
-  color: white;
-  margin-top: 2px;
-  font-size: 40px;
-  font-family: 'Noto Sans';
-
-} 
 
 .resaltar-section-2 {
-  color: white;
-  font-size: 80px;
- 
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: #ffffff;
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  letter-spacing: -1px;
+  line-height: 1.1;
 }
 
-.row-section-2 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 columnas de igual tamaño */
-    grid-gap: 50px; /* Espacio entre las columnas y filas */
-    padding: 20px;  
-    padding-top: 10px;
-}
-
-.image-container-2 {
-    text-align: center;
-    width: 100%;
-  
-}
-
-.image-container-2 img {
-    width:104px; 
-    height: 120px; /* Mantiene la proporción de la imagen */
-    z-index: 1;   
-    margin-top: 10px;
-}
-
-.image-container-2 h2 {
-    font-size: 40px;
-    color: white;
-    font-family: 'Noto Sans';
-
-    margin-bottom: 25px;
-  
-}
-
-.image-container-2 p {
-    font-size: 14px;
-    color:white ;
-    align-items: center;
-    font-family: 'Noto Sans';
-
-}
-
-/* Responsive Styling: 2DA SECCION: En Lako nos ocupamos de... */
-
-@media screen and (max-width: 768px) {  
-.section-2-container {
-                    padding: 50px 50px; /* Espaciado superior e inferior */
-                    height: auto;
-
-
-                    
-}  
-
-.row-section-2 { 
-    gap: 5px; /* Espacio entre imágenes */
-    flex-direction: column; /* Cambia la disposición a una sola columna */
-    grid-template-columns: repeat(1, 1fr); /* 3 columnas de igual tamaño */
-    width: 100%;
-    min-width: 90%;
+.resaltar2 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: #ffffff;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 300;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  letter-spacing: -0.5px;
+  line-height: 1.1;
 }
 
 
 
-.section-2-container .subtitle { 
-  font-size: 25px;
- 
-  
-
-} 
-.resaltar-section-2
-{
-  font-size: 25px;
-
-
-}
-.image-container-2 i {
-    font-size: 50px; /* Tamaño del ícono */
-    margin-bottom: 10px;
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
 }
 
-.image-container-2 h2 {
-    font-size: 15px;
-    margin-bottom: 10px;
-}
-
-.image-container-2 p {
-    font-size: 10px;
-}
-}
-
-.section-3-container {
-  padding: 30px ; /* Espaciado superior e inferior */
-  padding-bottom: 30px;
-  background-color:#6467E3;
-  width: 100%;
-  height: 800px;
-  
-}
-
-.row-section-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 columnas de igual tamaño */
-    grid-gap: 10px; /* Espacio entre las columnas y filas */
-    padding: 20px;  
-    padding-top: 10px;
-  
-      
-}
-
-.section-3-container .subtitle { 
-    text-align: center;
-    color: white;
-    margin-top: 2px;
-    font-size: 40px;
-    font-family: 'Noto Sans';
-    
-} 
-
-.resaltar-section-3 {
-            color: white;
-            font-size: 80px;
-   
-}
-
-.subtitle {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-.image-container-3 {
-position: relative;
-width: 100%; /* Ajusta el ancho según lo necesites */
-height: auto;   
-margin-bottom: 100px; 
-}
-
-
-.image-container-3 img {
-width: 100%; 
-height: 100%; /* Mantiene la proporción de la imagen */
-object-fit: cover;
-opacity: 0.8; /* 50% de opacidad */
-z-index: 1;   
-margin-top: 10px;
-position: relative;
-display: block;
-transition: transform 0.5s ease;
-}
-
-.image-container-3 .overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color:rgb(100, 103, 227, 0.5); /* Fondo negro con transparencia */
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  z-index: 1; /* Asegura que el overlay esté sobre la imagen */
-}
-
-
-.image-container-3:hover .overlay {
-  opacity: 1; /* Muestra el fondo negro al pasar el mouse */
-}
-
-
-.image-container-3 .content { 
-position: absolute;
-top: 70%;
-left: 50%;
-transform: translate(-50%, -60%);
-color: white; /* Ajusta el color del texto */
-font-family: 'Noto Sans';
-z-index: 2;
-width: 80%; /* Ajusta el ancho del contenedor de contenido */
-}
-
-.image-container-3 .content h2 { 
-font-size: 40px;
-color: white; /* Color inicial */
-transition: color 0.5s ease, transform 0.5s ease; /* Transición suave para color y posición */
-}
-
-.image-container-3 .content h3 { 
-font-size: 28px ;
-opacity: 0; /* Oculta el contenido inicialmente */
-transform: translateY(50px); /* Posiciona el contenido fuera de vista */
-transition: all 0.5s ease-in-out; /* Agrega una transición suave */
-background-color: rgba(245, 241, 234, 0.5);
-border-radius: 10px;
-}
-
-.image-container-3 .content p { 
-font-size: 15px ;
-opacity: 0; /* Oculta el contenido inicialmente */
-transform: translateY(20px); /* Posiciona el contenido fuera de vista */
-transition: all 0.5s ease-in-out; /* Agrega una transición suave */
-}
-
-.image-container-3:hover .content h2 {
-color: black; /* Cambia el color del h2 a negro */
-transform: translateY(-50px); /* Desliza el h2 hacia arriba */
-}
-
-
-.image-container-3:hover .content h3,
-.image-container-3:hover .content p {
-opacity: 1; /* Muestra el contenido */
-transform: translateY(0); /* Desliza el contenido hacia arriba */
-}
-
-.image-container-3:hover .content h2 {
-color: black; /* Cambia el color del h2 a negro */
-transform: translateY(-50px); /* Desliza el h2 hacia arriba */
-}
-
-/* Responsive Styling: 3RA SECCION: Stands */
-@media screen and (max-width: 768px) {  
-.section-3-container {
-    padding: 10px 10px; /* Espaciado superior e inferior */
-    margin-top: 10px; /* Separación inferior de la sección */ 
-    margin-bottom: 80px;
-    height:150%; 
-   
-}
-
-.row-section-3 {
-    grid-template-columns: repeat(1, 1fr); /* 3 columnas de igual tamaño */
-    grid-gap: 10px;
- 
-}
-
-.image-container-3 img {
-width: 100%; 
-height: auto; /* Mantiene la proporción de la imagen */
-opacity: 0.8; /* 50% de opacidad */
-z-index: 1;   
-position: relative;
-display: block;
-transition: transform 0.5s ease;
-}
-
-.section-3-container .subtitle { 
-    font-size: 25px;
-  
-    margin-top: 20px;
-
-
-} 
-.resaltar-section-3
-{
-    font-size: 25px;
-  
-}
-
-.image-container-3 .content h2 { 
-font-size: 20px;
-
-
-}
-
-.image-container-3 .content h3 { 
-font-size: 18px ;
-transform: translateY(40px); /* Posiciona el contenido fuera de vista */
-
-}
-
-.image-container-3 .content p { 
-font-size: 10px ;
-}
-
-.image-container-3:hover .content h2 {
-transform: translateY(-20px); /* Desliza el h2 hacia arriba */
-}
-}
-
-.section-4-container {
-  padding: 30px ; /* Espaciado superior e inferior */
-  padding-bottom: 5px;
-  width: 100%;
-  height: auto;
-  
-}
-
-
-.section-4-container .subtitle { 
-    text-align: center;
-    color:black;
-    font-size: 40px;
-    font-family: 'Noto Sans';
-
-} 
-
-.resaltar-section-4 {
-            color: white;
-            font-size: 80px;
-         
-}
-
-.subtitle {
-    text-align: center;
-  
-}
-
-
-
-
-@media screen and (max-width: 768px) {  
-.section-4-container .subtitle { 
-    font-size: 25px;
- 
-
-} 
-.section-4-container .subtitle h3{
-  font-size: 25px;
-} 
-
-.resaltar-section-4
-{
-    font-size: 25px;
-  
-}
-}
-
-
-/* Estilos para el botón flotante de WhatsApp */
-.whatsapp-button {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
+.icon {
+  height: 100px;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000; /* Asegúrate de que el botón esté por encima de otros elementos */
-  text-decoration: none;
-  transition: transform 0.3s ease, background-color 0.3s ease; /* Transición suave */
+}
+
+.icon img {
+  max-height: 80px;
+  max-width: 80px;
+  object-fit: contain;
+}
+
+.card h2 {
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  font-weight: 700;
+  margin-top: 20px;
+  margin-bottom: 12px;
+  color: #0d1b40;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+}
+
+.card p {
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  color: #2c3e50;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+.card p strong {
+  color: #0d1b40;
+}
+
+.row-section-2 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.section-2-container {
+  width: 100%;
+  background-color: #699BC9;
+  padding: 20px;
+  height: 75%;
+}
+
+/* 🔽 Responsive para pantallas pequeñas */
+@media (max-width: 768px) {
+
+  .section-2-container {
+    padding: 20px 10px;
+    height: 300%;
+  }
+
+.resaltar-container {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px; /* Reducí este valor o usá margin si querés más control */
+  padding: 20px;
+}
+
+.resaltar-section-2 {
+   font-size: 36px;
+   font-family: 'Roboto', sans-serif;
+   }
+
+.resaltar2 {
+  font-size: 36px;
+  color: white;
+  margin: 0;
+  line-height: 1.1;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 300; /* Light */
+}
+
+
+
+
+  .card h2 {
+    font-size: 18px;
+  }
+
+  .card p {
+    font-size: 13px;
+  }
+
+}
+
+
+.section-3-container {
+  padding: 0;
+  margin: 0;
+  background-color: #699BC9;
+  width: 100%;
+  height: 270%;
+}
+
+.row-section-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* desktop */
+  gap: 10px;
+  padding: 0 50px 50px 50px;
+  justify-content: center;
+}
+
+.section-3-container .subtitle {
+  text-align: center;
+  color: #699BC9;
+  margin-top: 2px;
+  font-size: 40px;
+  font-family: 'Roboto';
+}
+
+.resaltar-section-3 {
+  color: white;
+  font-size: 80px;
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.image-container-3 {
+  position: relative;
+  width: 100%;
+  height: auto;
+  margin-bottom: 100px;
+  flex: 0 0 auto; /* para scroll horizontal */
+}
+
+.image-container-3 img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+/* ✅ Media query para móviles */
+@media (max-width: 768px) {
+
+.section-3-container {
+  padding: 0;
+  margin: 0;
+  background-color: #699BC9;
+  width: 100%;
+  height: 25%;
+}
+
+  .row-section-3 {
+    display: flex;               /* ✅ cambia grid por flex */
+    flex-direction: row;
+    overflow-x: auto;            /* ✅ scroll horizontal */
+    gap: 10px;
+    padding: 0 20px 40px 20px;
+    scroll-snap-type: x mandatory; /* opcional: scroll suave por "pantalla" */
+  }
+
+  .image-container-3 {
+    width: 80%;
+    min-width: 250px;           /* ✅ asegura ancho mínimo visible */
+    margin-bottom: 40px;
+    scroll-snap-align: center;
+  }
+
+  .section-3-container .subtitle {
+    margin-top: 40px;   
+    font-size: 36px;
+  }
+
+  .resaltar-section-3 {
+     margin-top: 40px; 
+    font-size: 36px;
+  }
+}
+
+
+
+.section-4-container {
+  padding: 0px ; /* Espaciado superior e inferior */
+  padding-bottom: 5px;
+  width: 100%;
+
+  
+}
+
+
+.section-4-container .subtitle { 
+      text-align: center;
+      color:#121138;
+      
+      font-family: 'Noto Sans';
+ 
+} 
+
+.resaltar-section-4 {
+             color: #121138;
+              font-size: 80px;
+           
+}
+
+.resaltar4 {
+  font-size: 80px;
+color:#121138(252, 212, 10);
+font-family: 'Roboto light'
+}
+
+.subtitle {
+      text-align: center;
+    
+}
+
+@media (max-width: 600px) {
+
+  .resaltar-section-4{
+  font-size: 36px;
+  font-family: 'Roboto'
+}
+
+
+  .resaltar4 {
+    font-size: 34px;
+    
+     font-family: 'Roboto', sans-serif;
+    font-weight: 300; /* Light */
+  }
+
+  .section-4-container .subtitle {
+    font-size: 34px;
+  }
+}
+
+
+
+
+.whatsapp-button {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
 }
 
 .whatsapp-button img {
-  width: 80px; /* Tamaño del ícono */
-  height: 80px;
-  transition: transform 0.3s ease; /* Transición suave para el ícono */
+    width: 35px;
+    height: 35px;
+    transition: all 0.3s ease;
+    filter: brightness(0) invert(1);
 }
 
 .whatsapp-button:hover {
-  transform: scale(1.1); /* Agranda el botón */
-  animation: vibrate 0.5s ease; /* Añade animación de vibración */
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+    background: linear-gradient(135deg, #128C7E 0%, #0A5D54 100%);
 }
 
 .whatsapp-button:hover img {
-  transform: scale(1.1); /* Agranda el ícono junto con el botón */
+    transform: scale(1.1);
 }
 
-@keyframes vibrate {
-  0% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  50% { transform: translateX(5px); }
-  75% { transform: translateX(-5px); }
-  100% { transform: translateX(0); }
+@keyframes pulse {
+    0% {
+        box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    }
+    50% {
+        box-shadow: 0 8px 35px rgba(37, 211, 102, 0.6);
+    }
+    100% {
+        box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    }
 }
 
-footer { 
-  font-family: 'Noto Sans', sans-serif;
-  font-size: 25px;
-  color: #6467E3;
-  align-items: center;
-  justify-content: center;
+.whatsapp-button {
+    animation: pulse 2s infinite;
+}
+
+
+
+
+
+
+  
+  .footer {
+  background-color: #ffffff;
   padding: 20px;
-
+  color: #121138;
+  font-family: 'Poppins', sans-serif;
+  width: 100%;
 }
+
 .footer-content {
-    text-align: center; /* Alinea el texto al centro */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* Permite que los elementos bajen en móviles */
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
 }
 
 
-/* Responsive Styling: footer */
-@media screen and (max-width: 768px) {
-  footer { 
-  font-size: 15px;
-  padding: 10px;
+
+/* ✅ Responsive para móviles */
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px 10px;
+    gap: 8px;
+    font-size: 10px;
+
+  }
+
+  .footer-logo {
+    margin-left: 0;
+    order: 2; /* opcional: pone el logo abajo */
+  }
+
+  .footer-logo img {
+    height: 30px;
+  }
 }
-}
-</style>
-</head>
-<body>
+
+
+  </style>
+  </head>
+  <body>
+
+
+
 
 <header class="header">
     <div class="logo-container">
-            <img src="00 - Fotos principales/00 - LogoRI.png" alt="Logo de la empresa" class="logo">
+            <img src="00 - Fotos principales/00 - LogoAHORA.png" alt="AHORA PBA" class="logo">
         </a>
     </div>
 <div class="menu-container">
-        <ul class="menu">
-          <li class="icon instagram">
-                <span class="tooltip">Instagram</span>
-                <span><a href="https://www.instagram.com/rosensteininstalaciones/?igsh=MXdyYWUzbW8xOWo1cw%3D%3D#" class="fa fa-instagram fa-2x" aria-hidden="true"></a></span>
-            </li>
-           
-            <li class="icon whatsapp">
-                <span class="tooltip">Whatsapp</span>
-                <span><a   href="https://wa.me/+5491160596952"><i class="fa fa-whatsapp fa-2x" aria-hidden="true"></i></a></span>
-            </li>
+  <ul class="menu">
+    
+    <li class="icon instagram">
+      <span class="tooltip">Instagram</span>
+      <span>
+        <a href="https://www.instagram.com/ahorapba/" target="_blank" rel="noopener">
+         <i class="fa-brands fa-instagram"></i>
+        </a>
+      </span>
+    </li>
+
+    <li class="icon whatsapp">
+      <span class="tooltip">Whatsapp</span>
+      <span>
+        <a href="https://wa.me/+5492214005952" target="_blank" rel="noopener"> 
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+      </span>
+    </li>
+
+    <li class="icon x">
+      <span class="tooltip">X</span>
+      <span>
+        <a href="https://x.com/ahorapba" target="_blank" rel="noopener">
+        <i class="fa-brands fa-x-twitter"></i>
+        </a>
+      </span>
+    </li>
+
+  <li class="icon x">
+      <span class="tooltip">YouTube</span>
+      <span>
+        <a href="https://youtube.com/@ahorapba" target="_blank" rel="noopener">
+        <i class="fa-brands fa-youtube"></i>
+        </a>
+      </span>
+    </li>
+
+  </ul>
+</div>
+
+  </span>
+</li>
+ 
 
         </ul>
   </div>
 </header>
 
-<div class="title">
-    <h2>Fabricamos y diseñamos <span class="resaltar">Stands</span></h2>
-</div>
-<div class="container">
-  <div class="column left-column">
-      <img src="00 - Fotos principales/02 - Portada Equipo.jpg" alt="Equipo Lako">
-  </div>
-  <div class="column right-column">
-      <div class="contact-form-section">
-          <form action="enviar_formulario.php" method="post" id="contactForm">
-              
-              <div class="input-container">
-                  <input type="text" name="nombre" placeholder=" " required>
-                  <span>Tu Nombre <i class="fa fa-user"></i></span>
-              </div>
-              
-              <div class="input-container">
-                  <input type="email" name="email" placeholder=" " required>
-                  <span>Tu mail <i class="fa fa-envelope"></i></span>
-              </div>
-              
-              <div class="input-container">
-                  <input type="tel" name="phone" placeholder=" " required>
-                  <span>Tu teléfono <i class="fa fa-phone"></i></span>
-              </div>
-              
-              <div class="input-container">
-                  <textarea name="mensaje" placeholder=" " required></textarea>
-                  <span>Provincia y ciudad <i class="fa fa-map"></i></span>
-              </div>
-              
-              <div class="input-container">
-                  <input type="submit" value="TRABAJEMOS JUNTOS" id="submitBtn"> 
-              </div>
-          </form>
+
+<div class="image-1">
+  <!-- Imagen de escritorio -->
+  <img class="desktop-image" src="00 - Fotos principales/07 - Portada.png" alt="Imagen escritorio">
+
+  <!-- Imagen de fondo para mobile -->
+  <div class="mobile-background"></div>
+
+  <!-- Formulario -->
+  <div class="form-principal"> 
+    <form action="RI_enviar_formulario.php" method="post" class="overlay-form">
+      <div class="container-form">
+        <input type="email" name="email" placeholder="Mail" required>
+        <i class="fa fa-envelope"></i>
       </div>
+      <div class="container-form">
+        <input type="text" name="nombre" placeholder="Tu nombre" required>
+        <i class="fa fa-user"></i>
+      </div>
+      <div class="container-form">
+        <input type="number" name="celular" placeholder="Celular" required>
+        <i class="fa fa-volume-control-phone"></i>
+      </div>
+      <div class="container-form">
+        <input type="text" name="barrio" placeholder="Barrio" required>
+      </div>
+      <div class="container-form">
+        <input type="text" name="edad" placeholder="Edad" required>
+      </div>
+      <div class="container-form">
+        <select name="categoria" required>
+          <option value="" disabled selected>¿En qué te gustaría participar?</option>
+          <option value="voluntariado">Voluntariado</option>
+          <option value="Fiscalizacion">Fiscalización</option>
+          <option value="Ideas">Ideas</option>
+        </select>
+      </div>
+      <button type="submit"><strong> SUMATE </strong> <i class="fa fa-arrow-right" aria-hidden="true"> </i></button>
+    </form>
   </div>
 </div>
 
 
-<div class="section-container">
-<div class="subtitle">
-  <h2><span class="resaltar">Clientes</span> que confian</h2>
-</div>
-<div class="row">  
-  <div class="image-container">
-    <img src="01 - Logos/Logo Mercedes.png" alt="Logo seccion marcas" >
-  </div> 
-  <div class="image-container">
-    <img src="01 - Logos/Logo Renault.png" alt="Logo seccion marcas" class="black-and-white">
-  </div>
-  <div class="image-container">
-    <img src="01 - Logos/Logo Ducati.png" alt="Logo seccion marcas" class="black-and-white">
-  </div>
+<div class="grid-container">
+  <div class="left-column">
+    <img src="01 - Logos/Logo_ahora.png" alt="Logo Ahora" class="logo-ahora">
+    <div class="texto-ahora">
+         <p style="font-family: 'Poppins', sans-serif; font-weight: 400;">
+        <span style="font-weight: 700;">Somos un espacio plural, republicano </span><br>
+        <span style="font-weight: 700;">y profundamente platense.</span><br>
 
-  <div class="image-container">
-    <img src="01 - Logos/MV Agusta.png" alt="Logo seccion marcas" class="black-and-white">
-  </div>
-  <div class="image-container">
-    <img src="01 - Logos/Logo FlexSeal.png" alt="Logo seccion marcas" class="black-and-white">
-  </div>  
-  <div class="image-container">
-    <img src="01 - Logos/Logo Benelli.png" alt="Logo seccion marcas" class="black-and-white">
-  </div> 
-  <div class="image-container">
-    <img src="01 - Logos/Logo Fiat.png" alt="Logo seccion marcas" class="black-and-white">
-  </div> 
-  <div class="image-container">
-    <img src="01 - Logos/Logo Peugueot.png" alt="Logo seccion marcas" class="black-and-white">
-  </div> 
-  <div class="image-container">
-    <img src="01 - Logos/Logo Hauswagen.png" alt="Logo seccion marcas" class="black-and-white">
-  </div> 
+         <span style="font-weight: 300;">Nos unimos porque creemos que los vecinos de la ciudad tienen que decidir qué hacer con los recursos que generan.<br>
+         Por eso vamos a pelear por una mayor <br> autonomía para La Plata, la capital de la <br> provincia de Buenos Aires.<br> <br>
 
-</div>
+        <span style="font-weight: 700;">Sin autonomía municipal no vamos a revertir el atraso histórico en infraestructura, servicios y desarrollo que sufre la ciudad.<br>
+        
+          <br> FIRMÁ AHORA POR LA AUTONOMÍA MUNICIPAL <br>
+<br>
 
-</div>
-<div class="container-4">
-<a href="#top" class="scroll-to-top-button">TRABAJEMOS JUNTOS</a>
-</div>
-
-<div class="section-2-container">
-  <div class="subtitle">
-    <h2><span class="resaltar-section-2">En Lako</span> nos ocupamos de...</h2>
-  </div>
-
-    <div class="row-section-2">
+<a href="https://www.change.org/p/la-plata-merece-decidir-firm%C3%A1-por-la-autonom%C3%ADa-municipal?recruiter=1376949515&recruited_by_id=405d1970-4eac-11f0-842d-03d0bc68aed2&utm_source=share_petition&utm_campaign=starter_onboarding_share_personal&utm_medium=copylink" class="boton-link" target="_blank" rel="noopener noreferrer">
+  <strong>FIRMÁ</strong> <i class="fa fa-arrow-right" aria-hidden="true"></i>
+</a>
       
-    <div class="image-container-2">
-      <img src="02 - Iconos/01 - Gestion.png" alt="">
-      <h2>Gestión</h2>
-      <p>Nos ocupamos de los <strong>planos, seguros, acreditaciones y altas del servicio</strong></p>
-    </div> 
-
-    <div class="image-container-2">
-      <img src="02 - Iconos/02 - Armado.png" alt="">      
-      <h2>Armado y desarmado</h2>
-      <p>Ofrecemos un servicio integral de <strong>armado y desarme de stands</strong>, asegurándonos de que cada detalle esté perfectamente alineado con tu visión y objetivos. 
-        Para que no tengas que preocuparte por nada.</p>
     </div>
-
-    <div class="image-container-2">
-      <img src="02 - Iconos/03 - DisenoImagen.png" alt="">
-      <h2>Diseño e imagen</h2>
-      <p>Nuestro servicio de <strong>diseño e imagen de stands</strong> está pensado para transformar tu espacio de exposición en una experiencia única e inolvidable para tus visitantes. 
-        Diseñamos stands que no solo son atractivos, sino también eficientes en su uso del espacio y cómodos para interactuar con tus clientes.</p>
-    </div>
-
-
-    <div class="image-container-2">
-      <img src="02 - Iconos/04 - Iluminacion.png" alt="">
-      <h2>Iluminación</h2>
-      <p>Entendemos que la iluminación adecuada puede transformar un stand y hacer que tu marca destaque en cualquier evento. 
-        Nuestro servicio de <strong>iluminación de stands</strong> está diseñado para resaltar tus productos, 
-        crear ambientes atractivos y asegurar que cada detalle de tu espacio de exposición sea visible y memorable</p>
-    </div>
-
-    <div class="image-container-2">
-      <img src="02 - Iconos/05 - Mobiliario.png" alt="">
-      <h2>Mobiliario</h2>
-      <p>Nuestro servicio de <strong>mobiliario de stands</strong> está diseñado para proporcionarte soluciones personalizadas 
-        que realcen la estética y la practicidad de tu espacio de exposición.
-        Nuestro equipo de diseñadores se encarga de crear un ambiente que combine comodidad y estilo. Desde mostradores y vitrinas hasta asientos y elementos decorativos, 
-        cada pieza es escogida para maximizar la funcionalidad y el atractivo visual.</p> 
-    </div>
-
-    <div class="image-container-2">
-      <img src="02 - Iconos/06 - Matriculado.png" alt="">
-      <h2>Matriculados</h2>
-      <p>Nuestro servicio garantiza la seguridad y la adaptación a las regulaciones con sus profesionales capacitados</p> 
-    </div>
-</div>
-</div>
-
-<div class="container-4">
-  <a href="#top" class="scroll-to-top-button">TRABAJEMOS JUNTOS</a>
   </div>
+
+  
+  <div class="right-column">
+    <video controls poster="03 - Videos/preview-video.jpg">
+      <source src="03 - Videos/ahora-accion04.mp4" type="video/mp4">
+      Tu navegador no soporta este video.
+    </video>
+
+  </div>
+</div>
+
+
+ <div class="container-video">
+      <video autoplay loop muted playsinline disablePictureInPicture controlsList="nodownload">
+  <source src="03 - Videos/02-autonomia.mp4" type="video/mp4" />
+  Tu navegador no soporta el tag de video.
+</video>
+  </div>
+
+
+<div class="image-3">
+  <img class="imagen-equipo" src="00 - Fotos principales/06-NuestroEquipob.png" alt="Imagen equipo">
+ </div>
+
+
+
+
+<div class="logos">
+  <img class="logos-ahora" src="01 - Logos/Logos_ahora2.png" alt="politica La Plata">
+ </div>
+
 
 
 
 <!-- Botón flotante de WhatsApp -->
-<a href="https://wa.me/1234567890" class="whatsapp-button" target="_blank" title="Chat with us on WhatsApp">
+<a href="https://wa.me/+5492214005952" class="whatsapp-button" target="_blank" title="Chat with us on WhatsApp">
   <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
 </a>
 
 
-<div class="section-3-container"> 
 
-  <div class="subtitle">
-    <h2><span class="resaltar-section-3">Stands</h2></span> 
+
+  
+
+<div class="container_final">
+  <div class="column left-column">
+    <img src="00 - Fotos principales/08-AHORA_cartel.png" alt="Ahora La Plata">
   </div>
-    <div class="row-section-3"> 
 
-      <div class="image-container-3">
-          <img src="00 - Fotos principales/Tapa Stand Flair.png" alt="">
-          <div class="overlay"></div>
-              <div class="content">
-                  <span>
-                    <h2>Flair</h2>
-                    <h3> Córdoba</h3>
-                    <p>Diseñamos un stand modular que pudo ser reutilizado con el objetivo
-                      de optimizar la inversión del cliente. En sólo dos días de montaje, logramos
-                      convertir el espacio en un ambiente que reflejaba el propósito de Flair:
-                      comunicar sus servicios al sector alimenticio.
-                    </p>
-                  </span>
-              </div>
-      </div> 
-      
-      <div class="image-container-3">
-          <img src="00 - Fotos principales/Tapa Stand Mobil.jpg" alt="">
-          <div class="overlay"></div>
-          <div class="content">
-            <span>
-              <h2>Mobil</h2>
-              <h3> Neuquén</h3>
-              <p>Nos encargamos de todo el proceso, desde la concepción del proyecto hasta
-                su materialización y logística. En tan solo 3 días logramos mostrar el stand, 
-                creando un espacio que reflejaba la innovación y el compromiso de Mobil con la 
-                industria energética.
-              </p>
-            </span>
-          </div>
-      </div>
+  <div class="column right-column_final">
+    <div class="form-final">  
+      <form action="RI_enviar_formulario.php" method="post" class="overlay-form">
         
-      <div class="image-container-3">
-          <img src="00 - Fotos principales/Tapa Stand Puro Escabio.png" alt="">
-          <div class="overlay"></div>
-          <div class="content">
-            <span>
-              <h2>Puro Escabio</h2>
-              <h3> Buenos Aires </h3>
-              <p>Utilizamos herramientas de modelado 3D para dar vida a las ideas
-                de Puro Escabio y crea un diseño efectivo. Se cuidó cada detalle, desde la 
-                elección del piso hasta la carpintería y el diseño de la iluminación
-              </p>
-            </span>
-          </div>
+        <div class="container-form-final">
+          <input type="email" name="email" placeholder="Mail" required>
+          <i class="fa fa-envelope"></i>
+        </div>
+
+        <div class="container-form-final">
+          <input type="text" name="nombre" placeholder="Tu nombre" required>
+          <i class="fa fa-user"></i>
+        </div>
+
+        <div class="container-form-final">
+          <input type="number" name="celular" placeholder="Celular" required>
+          <i class="fa fa-volume-control-phone"></i>
+        </div>
+
+        <div class="container-form-final">
+          <input type="text" name="barrio" placeholder="Barrio" required>
+        </div>
+
+        <div class="container-form-final">
+          <input type="text" name="edad" placeholder="Edad" required>
+        </div>
+
+        <div class="container-form-final">
+          <select name="categoria" required>
+            <option value="" disabled selected>¿En qué te gustaría participar?</option>
+            <option value="voluntariado">Voluntariado</option>
+            <option value="fiscalizacion">Fiscalización</option>
+            <option value="ideas">Ideas</option>
+          </select>
+        </div>
+
+        <button type="submit">
+          <strong>SUMATE</strong> <i class="fa fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </form>
     </div>
+  </div>
 </div>
-</div>
-
-<div class="container-4">
-<a href="#top" class="scroll-to-top-button">QUIERO MI STAND</a>
-</div>
-
-
-<div class="section-4-container">
-<div class="subtitle">
-  <h2>Solicita <span class="resaltar">más información </span></h2>
- <h3>y tené un stand para tu empresa </h3> 
-</div>
-</div>
-
-
-<div class="container">
-<div class="column left-column">
-    <img src="00 - Fotos principales/03 - Armado.jpg" alt="Equipo Lako">
-</div>
-<div class="column right-column">
-    <div class="contact-form-section">
-        <form action="enviar_formulario.php" method="post" id="contactForm">
-            
-            <div class="input-container">
-                <input type="text" name="nombre" placeholder=" " required>
-                <span>Tu Nombre <i class="fa fa-user"></i></span>
-            </div>
-            
-            <div class="input-container">
-                <input type="email" name="email" placeholder=" " required>
-                <span>Tu mail <i class="fa fa-envelope"></i></span>
-            </div>
-            
-            <div class="input-container">
-                <input type="tel" name="phone" placeholder=" " required>
-                <span>Tu teléfono <i class="fa fa-phone"></i></span>
-            </div>
-            
-            <div class="input-container">
-                <textarea name="mensaje" placeholder=" " required></textarea>
-                <span>Provincia y ciudad <i class="fa fa-map"></i></span>
-            </div>
-            
-            <div class="input-container">
-              <input type="submit" value="TRABAJEMOS JUNTOS" id="submitBtn"> 
-          </div>
-        </form>
-    </div>
-</div>
-</div>
-
-
-
 
 <footer class="footer">
   <div class="footer-content">
-      <p>Todos los derechos reservados. <strong>Lako 2024</strong></p>
+    <p><strong>Este sitio pertenece al frente político AHORA.</strong> <br>
+Toda la información publicada es de carácter político-electoral y cumple con las condiciones exigidas por las plataformas de publicidad digital.
+2025 © Todos los derechos reservados.
+  
+    </a>
   </div>
 </footer>
 
-<script>
-  document.getElementById('contactForm').addEventListener('submit', function(event) {
-      event.preventDefault(); // Evita el envío del formulario instantáneamente
 
-      // Aquí puedes agregar una validación adicional si es necesario
-      var submitBtn = document.getElementById('submitBtn');
-      
-      // Cambia el estilo del botón y añade el tic
-      submitBtn.classList.add('success');
-      submitBtn.value = 'Gracias por contactarnos!'; // Cambia el texto del botón
-
-      // Envía el formulario después de un breve retraso para mostrar el efecto
-      setTimeout(() => {
-          this.submit();
-      }, 2000);
-  });
-</script>
 
 <script>
-document.addEventListener("DOMContentLoaded", function() {
-  const inputs = document.querySelectorAll(".input-container input, .input-container textarea");
+    document.getElementById('contactForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Evita el envío del formulario instantáneamente
 
-  inputs.forEach(input => {
-    input.addEventListener("input", function() {
-      if (this.value.trim() !== "") {
-        this.nextElementSibling.style.opacity = "0";
-        this.nextElementSibling.style.visibility = "hidden";
-      } else {
-        this.nextElementSibling.style.opacity = "1";
-        this.nextElementSibling.style.visibility = "visible";
-      }
+        // Aquí puedes agregar una validación adicional si es necesario
+        var submitBtn = document.getElementById('submitBtn');
+        
+        // Cambia el estilo del botón y añade el tic
+        submitBtn.classList.add('success');
+        submitBtn.value = 'Gracias por contactarnos!'; // Cambia el texto del botón
+
+        // Envía el formulario después de un breve retraso para mostrar el efecto
+        setTimeout(() => {
+            this.submit();
+        }, 2000);
     });
-
-    // Al cargar la página, asegurarse de que las etiquetas se oculten si ya hay contenido en el campo
-    if (input.value.trim() !== "") {
-      input.nextElementSibling.style.opacity = "0";
-      input.nextElementSibling.style.visibility = "hidden";
-    }
-  });
-});
 </script>
-
 </body>
 </html>
